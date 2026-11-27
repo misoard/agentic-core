@@ -188,9 +188,11 @@ class Gateway:
                     parsed: BaseModel | None = None
                     if response_model is not None:
                         try:
-                            parsed = response_model.model_validate_json(
-                                self._strip_fences(text)
-                            )
+                            data = json.loads(self._strip_fences(text), strict=False)
+                            parsed = response_model.model_validate(data)
+                            # parsed = response_model.model_validate_json(
+                            #     self._strip_fences(text)
+                            # )
                         except (ValidationError, ValueError) as exc:
                             # The Router thinks this call succeeded; only we know
                             # the content is wrong. Own the re-prompt: stash the
