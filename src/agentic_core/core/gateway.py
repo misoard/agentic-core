@@ -144,12 +144,18 @@ class Gateway:
         one clean wrapper around the whole call (and errors from here propagate up
         into that span, where they're recorded)."""
 
-        # When structured output is asked for, append a schema instruction. Kept
+        # When structured output is asked for, add a schema instruction. Kept
         # provider-agnostic on purpose (works even on models without native
         # structured-output support) so the re-prompt loop is the real guarantee.
+        # It is merged into the leading system message (or inserted as one):
+        # some chat templates reject a system message that isn't first.
         base = list(messages)
         if response_model is not None:
-            base = [*base, self._schema_instruction(response_model)]
+            instruction = self._schema_instruction(response_model)["content"]
+            if base and base[0].get("role") == "system":
+                base[0] = {**base[0], "content": f"{base[0]['content']}\n\n{instruction}"}
+            else:
+                base.insert(0, {"role": "system", "content": instruction})
 
         # Mutated between re-prompts: the model's bad answer + why it was rejected.
         feedback: Messages = []

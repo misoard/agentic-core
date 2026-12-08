@@ -51,7 +51,7 @@ from .orchestration.runner import (
     run_sequential,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.2"
 
 __all__ = [
     "__version__",

@@ -1,6 +1,6 @@
 [project]
 name = "agentic-core"
-version = "0.1.1"
+version = "0.1.2"
 description = "Project-agnostic agentic LLM core skeleton — one call path, typed contracts, narrow agents."
 readme = "README.md"
 requires-python = ">=3.11"
